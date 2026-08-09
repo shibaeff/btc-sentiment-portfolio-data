@@ -1,0 +1,19 @@
+# Python 3.11+ (verified on 3.12, the interpreter used by Google Colab).
+#
+# Lower bounds instead of exact pins: the versions Colab pre-installs already
+# satisfy every line below, so `pip install -r requirements.txt` only adds what
+# is missing. Exact pins forced pip to downgrade numpy, scipy and torch, which
+# broke unrelated pre-installed packages and required a runtime restart.
+numpy>=1.26
+pandas>=2.2
+pyarrow>=16.1
+scipy>=1.12
+scikit-learn>=1.5
+torch>=2.5
+transformers>=4.46,<6   # 4.46 introduced the `eval_strategy` / `processing_class` Trainer API used here
+accelerate>=1.1
+gensim>=4.4             # 4.3.x caps numpy<2.0 and scipy<1.14, which triggers the downgrade cascade
+vaderSentiment>=3.3.2
+nltk>=3.9
+matplotlib>=3.9
+jupyter                 # only needed to run the notebook locally; Colab provides its own
